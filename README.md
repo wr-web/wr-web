@@ -13,8 +13,6 @@ I work on agent systems: code-reading agents, agent runtimes, and the tooling ar
 
 - ***RCSAgent: An LLM Agent Approach to Reference-Counting Semantics Recovery*** (ICSME 2026, first author) — a ReAct agent for reference-counting semantics. [DOI](https://doi.org/10.1109/ICSME67971.2026.00052)
 - **[openclaw](https://github.com/openclaw/openclaw)**: 93 pull requests, 41 merged, across agent orchestration, the AI runtime, streaming markdown, and chat integrations.
-- **[agent-deck](https://github.com/wr-web/agent-deck)**: a local browser workspace for running several agent CLIs and shells in one saved, resizable deck. TypeScript.
-- **[dsh-context-tree](https://github.com/wr-web/dsh-context-tree)**: trajectory-tree context, exact-turn forks, and bounded cross-session recall for DeepSeek Harness. JavaScript.
 
 ## Software defects
 
