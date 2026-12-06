@@ -4,7 +4,7 @@
 
 <p align="center">
   <strong>Wang Rui</strong><br/>
-  I build agents that read code, recover semantics, and repair defects.
+  I build code-reading agents and the runtimes they need.
 </p>
 
 I work on agent systems: code-reading agents, agent runtimes, and the tooling around them. I am a graduate student at UCAS HIAS, advised by [Jian Zhang](https://lcs.ios.ac.cn/~zj/zj_chn.html) at the State Key Lab of Computer Science, ISCAS. Most of my open-source work is in [openclaw](https://github.com/openclaw/openclaw).
@@ -14,27 +14,24 @@ I work on agent systems: code-reading agents, agent runtimes, and the tooling ar
 - ***RCSAgent: An LLM Agent Approach to Reference-Counting Semantics Recovery*** (ICSME 2026, first author) — a ReAct agent for reference-counting semantics. [DOI](https://doi.org/10.1109/ICSME67971.2026.00052)
 - **[openclaw](https://github.com/openclaw/openclaw)**: 93 pull requests, 41 merged, across agent orchestration, the AI runtime, streaming markdown, and chat integrations.
 
-## Software defects
+## Development
 
-Almost all of my merged work is defect repair: 55 of 58 merged pull requests fix a specific failure. The other three are documentation and a refactor.
-
-Reference counting is the domain I keep returning to. A failed `PyList_SetItem` or `PyTuple_SetItem` steals a reference; a second decref frees memory the caller still owns. RCSAgent recovers those semantics; the patches below are the same bug reproduced across codebases:
-
-- [calibre](https://github.com/kovidgoyal/calibre/pull/3119) (27k stars), [PaddlePaddle](https://github.com/PaddlePaddle/Paddle/pull/77448) (24k), [Apache Arrow](https://github.com/apache/arrow/pull/49916) (17k): use-after-free on `PyTuple_SetItem` and `PyList_SetItem`
-- [astropy](https://github.com/astropy/astropy/pull/19720) (5.4k), [hyperion.ng](https://github.com/hyperion-project/hyperion.ng/pull/2010) (4k), [domoticz](https://github.com/domoticz/domoticz/pull/6814) (3.9k): the same stolen-reference pattern
-- [python-igraph](https://github.com/igraph/python-igraph/pull/885), [pygame-ce](https://github.com/pygame-community/pygame-ce/pull/3793), [jep](https://github.com/ninia/jep/pull/636), [zfec](https://github.com/tahoe-lafs/zfec/pull/137), [CleverCSV](https://github.com/alan-turing-institute/CleverCSV/pull/163), [pyquante2](https://github.com/rpmuller/pyquante2/pull/20), [neologdn](https://github.com/ikegami-yukino/neologdn/pull/31), [morloc](https://github.com/morloc-project/morloc/pull/53), [geaflow](https://github.com/apache/geaflow/pull/725): smaller codebases, related memory fixes
-- [Python Discourse](https://discuss.python.org/u/wr-web): threads on [`PyList_SetItem` reference stealing](https://discuss.python.org/t/105805) and [documenting reference-counting semantics](https://discuss.python.org/t/105283)
-- [CPython](https://github.com/python/cpython) (78k stars): three issues on reference-counting semantics and memory errors ([#142618](https://github.com/python/cpython/issues/142618), [#141037](https://github.com/python/cpython/issues/141037), [#123722](https://github.com/python/cpython/issues/123722))
-- [ROS2 `rosidl_python`](https://github.com/ros2/rosidl_python/issues/217): a Clang Static Analyzer memory-bug report; maintainer clalancette's merged [PR #218](https://github.com/ros2/rosidl_python/pull/218), opened from the report, fixed the first bug, and the error-handling rework remains open
-
-In openclaw, the defects are in the runtime edges:
+Most of my engineering is in the agent runtime: orchestration, tool permissions, provider routing, streaming, and delivery edges.
 
 - [#197323](https://github.com/openclaw/openclaw/pull/197323) — suspended subagent descendants no longer hold a completion
 - [#186942](https://github.com/openclaw/openclaw/pull/186942) — LiteLLM thought signatures round-trip on `openai-completions` routes
 - [#197483](https://github.com/openclaw/openclaw/pull/197483) — an escaped backtick no longer opens a streamed code span
 - [#186751](https://github.com/openclaw/openclaw/pull/186751) — Telegram keeps reply text when delivery-time media loading fails
 
-Before openclaw, I spent time in CTF with Vidar-Team at HDU, and wrote a [solve script](https://github.com/angr/angr-doc/pull/416) for angr's Android-native examples. The habits stuck: read the binary, question the documentation, and reproduce the bug before fixing it.
+I work mostly in TypeScript, Python, and C/C++; the rest of the stack is Linux, Git, Docker, LLVM, and angr.
+
+## Defect work
+
+Reference counting is a second thread. A failed `PyList_SetItem` or `PyTuple_SetItem` steals a reference; a second decref frees memory the caller still owns. RCSAgent recovers those semantics; the patches below are the same bug reproduced across codebases.
+
+- [calibre](https://github.com/kovidgoyal/calibre/pull/3119) (27k stars), [PaddlePaddle](https://github.com/PaddlePaddle/Paddle/pull/77448) (24k), [Apache Arrow](https://github.com/apache/arrow/pull/49916) (17k), [astropy](https://github.com/astropy/astropy/pull/19720) (5.4k), and a dozen smaller codebases: the same stolen-reference pattern
+- [CPython](https://github.com/python/cpython) (78k stars): three issues on reference-counting semantics and memory errors ([#142618](https://github.com/python/cpython/issues/142618), [#141037](https://github.com/python/cpython/issues/141037), [#123722](https://github.com/python/cpython/issues/123722)); the [`PyList_SetItem` contract](https://discuss.python.org/t/105805) and [reference-counting semantics](https://discuss.python.org/t/105283) were discussed on Python Discourse
+- [ROS2 `rosidl_python`](https://github.com/ros2/rosidl_python/issues/217): a Clang Static Analyzer memory-bug report; maintainer clalancette's merged [PR #218](https://github.com/ros2/rosidl_python/pull/218), opened from the report, fixed the first bug
 
 ## Background
 
@@ -42,7 +39,7 @@ Before openclaw, I spent time in CTF with Vidar-Team at HDU, and wrote a [solve 
 - **UCAS HIAS**: graduate student, computer science.
 - **ISCAS**: State Key Lab of Computer Science, research.
 
-I work mostly in C and C++, Python, and TypeScript, with Kotlin and Bash when the problem asks for them. The tools around that are LLVM, angr, the CPython C API, Linux, Git, and Docker.
+Before openclaw, I spent time in CTF with Vidar-Team at HDU, and wrote a [solve script](https://github.com/angr/angr-doc/pull/416) for angr's Android-native examples.
 
 ## Contact
 
