@@ -27,7 +27,7 @@ Reference counting is the domain I keep returning to. A failed `PyList_SetItem` 
 - [python-igraph](https://github.com/igraph/python-igraph/pull/885), [pygame-ce](https://github.com/pygame-community/pygame-ce/pull/3793), [jep](https://github.com/ninia/jep/pull/636), [zfec](https://github.com/tahoe-lafs/zfec/pull/137), [CleverCSV](https://github.com/alan-turing-institute/CleverCSV/pull/163), [pyquante2](https://github.com/rpmuller/pyquante2/pull/20), [neologdn](https://github.com/ikegami-yukino/neologdn/pull/31), [morloc](https://github.com/morloc-project/morloc/pull/53), [geaflow](https://github.com/apache/geaflow/pull/725): smaller codebases, related memory fixes
 - [Python Discourse](https://discuss.python.org/u/wr-web): threads on [`PyList_SetItem` reference stealing](https://discuss.python.org/t/105805) and [documenting reference-counting semantics](https://discuss.python.org/t/105283)
 - [CPython](https://github.com/python/cpython) (78k stars): three issues on reference-counting semantics and memory errors ([#142618](https://github.com/python/cpython/issues/142618), [#141037](https://github.com/python/cpython/issues/141037), [#123722](https://github.com/python/cpython/issues/123722))
-- [ROS2 `rosidl_python`](https://github.com/ros2/rosidl_python/issues/217): a Clang Static Analyzer memory-bug report; the first bug was fixed by merged [PR #218](https://github.com/ros2/rosidl_python/pull/218)
+- [ROS2 `rosidl_python`](https://github.com/ros2/rosidl_python/issues/217): a Clang Static Analyzer memory-bug report; maintainer clalancette's merged [PR #218](https://github.com/ros2/rosidl_python/pull/218), opened from the report, fixed the first bug, and the error-handling rework remains open
 
 In openclaw, the defects are in the runtime edges:
 
