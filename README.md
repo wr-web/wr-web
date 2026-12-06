@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="assets/masthead.svg?v=3" width="100%" alt="Wang Rui. Program analysis and LLM agents. 41 pull requests merged in openclaw, 16 other projects with merged PRs, and 55 merged pull requests that fix a defect." />
+  <img src="assets/masthead.svg?v=4" width="100%" alt="Wang Rui. Program analysis and LLM agents. 41 pull requests merged in openclaw, 16 other projects with merged PRs, and 55 merged pull requests that fix a defect." />
 </div>
 
 I work on program analysis and LLM agents, and the question I keep returning to is ownership: when a C function returns a pointer, who is responsible for the reference? The same ownership bug has taken me through the C extensions of calibre, PaddlePaddle, and Apache Arrow. I am a graduate student at UCAS HIAS, advised by [Jian Zhang](https://lcs.ios.ac.cn/~zj/zj_chn.html) at the State Key Lab of Computer Science, ISCAS. I also spend a lot of time in openclaw, fixing the edges that only show up in real use.
