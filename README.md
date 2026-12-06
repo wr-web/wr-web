@@ -1,10 +1,10 @@
 <div align="center">
-  <img src="assets/masthead.svg" width="100%" alt="Wang Rui. Program analysis and LLM agents. 41 pull requests merged in openclaw, 93 opened, and 97.7% precision on documented APIs." />
+  <img src="assets/masthead.svg?v=2" width="100%" alt="Wang Rui. Program analysis and LLM agents. 41 pull requests merged in openclaw, 16 other Python/C projects with merged fixes, and 97.7% precision on documented APIs." />
 </div>
 
 I work on program analysis and LLM agents, and the question I keep returning to is ownership: when a C function returns a pointer, who is responsible for the reference?
 
-RCSAgent is my attempt to answer that for CPython by reading the source instead of the documentation. I am a graduate student at UCAS HIAS and work with the State Key Lab of Computer Science at ISCAS. I also spend a lot of time in openclaw, fixing the edges that only show up in real use.
+RCSAgent is my attempt to answer that for CPython by reading the source instead of the documentation. The same ownership bug has taken me through the C extensions of calibre, PaddlePaddle, and Apache Arrow. I am a graduate student at UCAS HIAS and work with the State Key Lab of Computer Science at ISCAS; I also spend a lot of time in openclaw, fixing the edges that only show up in real use.
 
 ## Research
 
@@ -18,13 +18,22 @@ The paper appeared at ICSME 2026, pages 514–525. Read it through its [DOI reco
 
 ## Open source
 
-Most of my open-source work is in [openclaw](https://github.com/openclaw/openclaw): 93 pull requests, 41 merged. They are small, specific changes, usually to an edge that only appears in production.
+Most of my work is in [openclaw](https://github.com/openclaw/openclaw) (396k stars): 93 pull requests, 41 merged, across agents, the AI runtime, streaming markdown, and chat integrations.
+
+The rest is mostly one bug in the Python/C ecosystem. A failed `PyList_SetItem` or `PyTuple_SetItem` steals a reference; a second decref frees memory the caller still owns. The patch is small, but each codebase needs its own reproduction:
+
+- [calibre](https://github.com/kovidgoyal/calibre/pull/3119) (27k stars), [PaddlePaddle](https://github.com/PaddlePaddle/Paddle/pull/77448) (24k), [Apache Arrow](https://github.com/apache/arrow/pull/49916) (17k): use-after-free on `PyTuple_SetItem` and `PyList_SetItem`
+- [astropy](https://github.com/astropy/astropy/pull/19720) (5.4k), [hyperion.ng](https://github.com/hyperion-project/hyperion.ng/pull/2010) (4k), [domoticz](https://github.com/domoticz/domoticz/pull/6814) (3.9k): the same stolen-reference pattern
+- [python-igraph](https://github.com/igraph/python-igraph/pull/885), [pygame-ce](https://github.com/pygame-community/pygame-ce/pull/3793), [jep](https://github.com/ninia/jep/pull/636), [zfec](https://github.com/tahoe-lafs/zfec/pull/137), [CleverCSV](https://github.com/alan-turing-institute/CleverCSV/pull/163), [pyquante2](https://github.com/rpmuller/pyquante2/pull/20), [neologdn](https://github.com/ikegami-yukino/neologdn/pull/31), [morloc](https://github.com/morloc-project/morloc/pull/53), [geaflow](https://github.com/apache/geaflow/pull/725): smaller codebases, related memory fixes
+- [CPython](https://github.com/python/cpython) (78k stars): three issues on reference-counting semantics and memory errors ([#142618](https://github.com/python/cpython/issues/142618), [#141037](https://github.com/python/cpython/issues/141037), [#123722](https://github.com/python/cpython/issues/123722))
+- [angr-doc](https://github.com/angr/angr-doc/pull/416): a solve script for the Android-native example, 2022
+
+In openclaw, the changes are also small and specific:
 
 - [#197323](https://github.com/openclaw/openclaw/pull/197323) — suspended subagent descendants no longer hold a completion
 - [#186942](https://github.com/openclaw/openclaw/pull/186942) — LiteLLM thought signatures round-trip on `openai-completions` routes
 - [#197483](https://github.com/openclaw/openclaw/pull/197483) — an escaped backtick no longer opens a streamed code span
 - [#186751](https://github.com/openclaw/openclaw/pull/186751) — Telegram keeps reply text when delivery-time media loading fails
-- [#194276](https://github.com/openclaw/openclaw/pull/194276) — expected automation skips no longer post "did not start" notices
 
 Before openclaw, I spent time in CTF with Vidar-Team at HDU. The habits stuck: read the binary, question the documentation, and reproduce the bug before fixing it.
 
