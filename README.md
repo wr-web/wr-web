@@ -17,8 +17,9 @@ The clearest thread is a stolen reference in the Python/C ecosystem. A failed `P
 - [calibre](https://github.com/kovidgoyal/calibre/pull/3119) (27k stars), [PaddlePaddle](https://github.com/PaddlePaddle/Paddle/pull/77448) (24k), [Apache Arrow](https://github.com/apache/arrow/pull/49916) (17k): use-after-free on `PyTuple_SetItem` and `PyList_SetItem`
 - [astropy](https://github.com/astropy/astropy/pull/19720) (5.4k), [hyperion.ng](https://github.com/hyperion-project/hyperion.ng/pull/2010) (4k), [domoticz](https://github.com/domoticz/domoticz/pull/6814) (3.9k): the same stolen-reference pattern
 - [python-igraph](https://github.com/igraph/python-igraph/pull/885), [pygame-ce](https://github.com/pygame-community/pygame-ce/pull/3793), [jep](https://github.com/ninia/jep/pull/636), [zfec](https://github.com/tahoe-lafs/zfec/pull/137), [CleverCSV](https://github.com/alan-turing-institute/CleverCSV/pull/163), [pyquante2](https://github.com/rpmuller/pyquante2/pull/20), [neologdn](https://github.com/ikegami-yukino/neologdn/pull/31), [morloc](https://github.com/morloc-project/morloc/pull/53), [geaflow](https://github.com/apache/geaflow/pull/725): smaller codebases, related memory fixes
+- [Python Discourse](https://discuss.python.org/u/wr-web): threads on [`PyList_SetItem` reference stealing](https://discuss.python.org/t/105805) and [documenting reference-counting semantics](https://discuss.python.org/t/105283)
 - [CPython](https://github.com/python/cpython) (78k stars): three issues on reference-counting semantics and memory errors ([#142618](https://github.com/python/cpython/issues/142618), [#141037](https://github.com/python/cpython/issues/141037), [#123722](https://github.com/python/cpython/issues/123722))
-- [ROS2 `rosidl_python`](https://github.com/ros2/rosidl_python/issues/217): a Clang Static Analyzer memory-bug report
+- [ROS2 `rosidl_python`](https://github.com/ros2/rosidl_python/issues/217): a Clang Static Analyzer memory-bug report; the first bug was fixed by merged [PR #218](https://github.com/ros2/rosidl_python/pull/218)
 
 openclaw is the largest single block: 93 pull requests, 41 merged. Its defects are in the runtime edges:
 
@@ -46,6 +47,7 @@ I work mostly in C and C++, Python, and TypeScript, with Kotlin and Bash when th
 ## Contact
 
 - Blog: [wr-web.github.io](https://wr-web.github.io)
+- Python Discourse: [@wr-web](https://discuss.python.org/u/wr-web)
 - X: [@RustRt168](https://twitter.com/RustRt168)
 - Bilibili: [13582048](https://space.bilibili.com/13582048)
 
