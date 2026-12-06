@@ -1,41 +1,33 @@
 <div align="center">
-  <img src="assets/masthead.svg?v=2" width="100%" alt="Wang Rui. Program analysis and LLM agents. 41 pull requests merged in openclaw, 16 other Python/C projects with merged fixes, and 97.7% precision on documented APIs." />
+  <img src="assets/masthead.svg?v=3" width="100%" alt="Wang Rui. Program analysis and LLM agents. 41 pull requests merged in openclaw, 16 other projects with merged PRs, and 55 merged pull requests that fix a defect." />
 </div>
 
-I work on program analysis and LLM agents, and the question I keep returning to is ownership: when a C function returns a pointer, who is responsible for the reference?
-
-RCSAgent is my attempt to answer that for CPython by reading the source instead of the documentation. The same ownership bug has taken me through the C extensions of calibre, PaddlePaddle, and Apache Arrow. I am a graduate student at UCAS HIAS and work with the State Key Lab of Computer Science at ISCAS; I also spend a lot of time in openclaw, fixing the edges that only show up in real use.
+I work on program analysis and LLM agents, and the question I keep returning to is ownership: when a C function returns a pointer, who is responsible for the reference? The same ownership bug has taken me through the C extensions of calibre, PaddlePaddle, and Apache Arrow. I am a graduate student at UCAS HIAS, advised by [Jian Zhang](https://lcs.ios.ac.cn/~zj/zj_chn.html) at the State Key Lab of Computer Science, ISCAS. I also spend a lot of time in openclaw, fixing the edges that only show up in real use.
 
 ## Research
 
-RCSAgent infers reference-counting semantics for Python/C APIs from the CPython source. It is a ReAct-style agent with tools for function- and file-level reading, cross-reference tracking, and `PyObject` inspection, which lets it follow ownership across macro expansion, field assignments, and inter-procedural control flow.
+*RCSAgent: An LLM Agent Approach to Reference-Counting Semantics Recovery* — ICSME 2026, first author. [DOI](https://doi.org/10.1109/ICSME67971.2026.00052)
 
-On documented public APIs it reaches 97.7% precision and 96.1% F1. On undocumented `PyAPI_FUNC` entries it reaches 94.9% precision and 97.3% F1. It also finds every instance of CPython's recently introduced immortal-object semantics.
+## Software defects
 
-<img src="assets/paper.svg" width="100%" alt="ICSME 2026 paper: RCSAgent, An LLM Agent Approach to Reference-Counting Semantics Recovery. 97.7% precision and 96.1% F1 on documented APIs; 94.9% precision and 97.3% F1 on undocumented APIs." />
+Almost all of my merged work is defect repair: 55 of 58 merged pull requests fix a specific failure. The other three are documentation and a refactor.
 
-The paper appeared at ICSME 2026, pages 514–525. Read it through its [DOI record](https://doi.org/10.1109/ICSME67971.2026.00052), on [IEEE Xplore](https://ieeexplore.ieee.org/document/11756117), or on the [conference site](https://conf.researchr.org/details/icsme-2026/icsme-2026-papers/18/RCSAgent-An-LLM-Agent-Approach-to-Reference-Counting-Semantics-Recovery).
-
-## Open source
-
-Most of my work is in [openclaw](https://github.com/openclaw/openclaw) (396k stars): 93 pull requests, 41 merged, across agents, the AI runtime, streaming markdown, and chat integrations.
-
-The rest is mostly one bug in the Python/C ecosystem. A failed `PyList_SetItem` or `PyTuple_SetItem` steals a reference; a second decref frees memory the caller still owns. The patch is small, but each codebase needs its own reproduction:
+The clearest thread is a stolen reference in the Python/C ecosystem. A failed `PyList_SetItem` or `PyTuple_SetItem` steals a reference; a second decref frees memory the caller still owns. The patch is small, but each codebase needs its own reproduction:
 
 - [calibre](https://github.com/kovidgoyal/calibre/pull/3119) (27k stars), [PaddlePaddle](https://github.com/PaddlePaddle/Paddle/pull/77448) (24k), [Apache Arrow](https://github.com/apache/arrow/pull/49916) (17k): use-after-free on `PyTuple_SetItem` and `PyList_SetItem`
 - [astropy](https://github.com/astropy/astropy/pull/19720) (5.4k), [hyperion.ng](https://github.com/hyperion-project/hyperion.ng/pull/2010) (4k), [domoticz](https://github.com/domoticz/domoticz/pull/6814) (3.9k): the same stolen-reference pattern
 - [python-igraph](https://github.com/igraph/python-igraph/pull/885), [pygame-ce](https://github.com/pygame-community/pygame-ce/pull/3793), [jep](https://github.com/ninia/jep/pull/636), [zfec](https://github.com/tahoe-lafs/zfec/pull/137), [CleverCSV](https://github.com/alan-turing-institute/CleverCSV/pull/163), [pyquante2](https://github.com/rpmuller/pyquante2/pull/20), [neologdn](https://github.com/ikegami-yukino/neologdn/pull/31), [morloc](https://github.com/morloc-project/morloc/pull/53), [geaflow](https://github.com/apache/geaflow/pull/725): smaller codebases, related memory fixes
 - [CPython](https://github.com/python/cpython) (78k stars): three issues on reference-counting semantics and memory errors ([#142618](https://github.com/python/cpython/issues/142618), [#141037](https://github.com/python/cpython/issues/141037), [#123722](https://github.com/python/cpython/issues/123722))
-- [angr-doc](https://github.com/angr/angr-doc/pull/416): a solve script for the Android-native example, 2022
+- [ROS2 `rosidl_python`](https://github.com/ros2/rosidl_python/issues/217): a Clang Static Analyzer memory-bug report
 
-In openclaw, the changes are also small and specific:
+openclaw is the largest single block: 93 pull requests, 41 merged. Its defects are in the runtime edges:
 
 - [#197323](https://github.com/openclaw/openclaw/pull/197323) — suspended subagent descendants no longer hold a completion
 - [#186942](https://github.com/openclaw/openclaw/pull/186942) — LiteLLM thought signatures round-trip on `openai-completions` routes
 - [#197483](https://github.com/openclaw/openclaw/pull/197483) — an escaped backtick no longer opens a streamed code span
 - [#186751](https://github.com/openclaw/openclaw/pull/186751) — Telegram keeps reply text when delivery-time media loading fails
 
-Before openclaw, I spent time in CTF with Vidar-Team at HDU. The habits stuck: read the binary, question the documentation, and reproduce the bug before fixing it.
+Before openclaw, I spent time in CTF with Vidar-Team at HDU, and wrote a [solve script](https://github.com/angr/angr-doc/pull/416) for angr's Android-native examples. The habits stuck: read the binary, question the documentation, and reproduce the bug before fixing it.
 
 ## Projects
 
